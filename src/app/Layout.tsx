@@ -31,6 +31,7 @@ export const Layout = () => {
   }, [location.pathname, navigate])
 
   const activeTab = location.pathname.startsWith('/work-orders') ? '/work-orders' : '/dashboard'
+  const showBuildingSider = !location.pathname.startsWith('/work-orders')
 
   return (
     <AntLayout style={{ height: '100vh' }}>
@@ -66,25 +67,27 @@ export const Layout = () => {
         </Button>
       </Header>
       <AntLayout>
-        <Sider width={220} theme="light" style={{ borderRight: '1px solid #f0f0f0' }}>
-          <div style={{ padding: '16px 16px 8px', fontWeight: 500, color: '#666' }}>楼栋</div>
-          {isLoading ? (
-            <div style={{ textAlign: 'center', padding: 16 }}>
-              <Spin size="small" />
-            </div>
-          ) : (
-            <Menu
-              mode="inline"
-              selectedKeys={currentBuildingId ? [currentBuildingId] : []}
-              onSelect={({ key }) => setCurrentBuildingId(key)}
-              items={(buildings ?? []).map((b) => ({
-                key: b.id,
-                label: `${b.name} (${b.deviceCount})`,
-              }))}
-              style={{ borderInlineEnd: 0 }}
-            />
-          )}
-        </Sider>
+        {showBuildingSider && (
+          <Sider width={220} theme="light" style={{ borderRight: '1px solid #f0f0f0' }}>
+            <div style={{ padding: '16px 16px 8px', fontWeight: 500, color: '#666' }}>楼栋</div>
+            {isLoading ? (
+              <div style={{ textAlign: 'center', padding: 16 }}>
+                <Spin size="small" />
+              </div>
+            ) : (
+              <Menu
+                mode="inline"
+                selectedKeys={currentBuildingId ? [currentBuildingId] : []}
+                onSelect={({ key }) => setCurrentBuildingId(key)}
+                items={(buildings ?? []).map((b) => ({
+                  key: b.id,
+                  label: `${b.name} (${b.deviceCount})`,
+                }))}
+                style={{ borderInlineEnd: 0 }}
+              />
+            )}
+          </Sider>
+        )}
         <Content style={{ padding: 24, overflow: 'auto' }}>
           <Outlet />
         </Content>
