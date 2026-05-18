@@ -6,6 +6,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { getBuildings } from '../shared/api/endpoints'
 import { useUiStore } from '../shared/store/uiStore'
 import { ChatDrawer } from '../features/chat/ChatDrawer'
+import { CreateWorkOrderModal } from '../features/work-orders/CreateWorkOrderModal'
 
 const { Header, Sider, Content } = AntLayout
 
@@ -89,6 +90,7 @@ export const Layout = () => {
         </Content>
       </AntLayout>
       <ChatDrawer open={chatOpen} onClose={toggleChat} />
+      <CreateWorkOrderModal />
     </AntLayout>
   )
 }

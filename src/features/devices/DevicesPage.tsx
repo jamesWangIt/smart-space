@@ -14,6 +14,7 @@ type TypeFilter = DeviceType | 'all'
 
 export const DevicesPage = () => {
   const buildingId = useUiStore((s) => s.currentBuildingId)
+  const openCreateWO = useUiStore((s) => s.openCreateWorkOrder)
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
   const [selected, setSelected] = useState<Device | null>(null)
@@ -98,7 +99,14 @@ export const DevicesPage = () => {
         )}
       </Card>
 
-      <DeviceDetailDrawer device={selected} onClose={() => setSelected(null)} />
+      <DeviceDetailDrawer
+        device={selected}
+        onClose={() => setSelected(null)}
+        onCreateWorkOrder={(d) => {
+          setSelected(null)
+          openCreateWO({ deviceId: d.id, deviceName: d.name })
+        }}
+      />
     </>
   )
 }
