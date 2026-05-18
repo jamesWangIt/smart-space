@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
+# 智慧空间设备监控与 AI 工单助手 — 前端
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Take-home 实战题前端实现：React 18 + TypeScript + Vite + Ant Design + TanStack Query + Zustand。
 
-Currently, two official plugins are available:
+## 启动
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+# 1. 启动 mock server（另一个终端）
+cd ../attachments/mock-server
+npm install
+node server.js
+# → http://localhost:3001
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 2. 启动前端
+npm install
+npm run dev
+# → http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Vite 已配置 `/api` proxy 转发到 `http://localhost:3001`，无需 CORS。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 脚本
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| 命令 | 说明 |
+|---|---|
+| `npm run dev` | 开发服务器 |
+| `npm run build` | 类型检查 + 生产构建 |
+| `npm run test` | 跑一次单测 |
+| `npm run test:watch` | 监听模式 |
+| `npm run lint` | ESLint |
+
+## 技术栈选择理由
+
+- **Ant Design**：管理后台类 UI 组件齐备，Table/Drawer/Form/Modal 直接用
+- **TanStack Query**：管理服务端状态（设备、告警、工单），自带缓存/失效/重试
+- **Zustand**：管理客户端 UI 状态（当前楼栋、AI 抽屉开关、聊天消息），轻量
+- **axios**：统一拦截器做错误归一化
+
+详见 `docs/design.md`。
+
+## 项目结构
+
 ```
+src/
+  app/           入口、Layout、路由
+  features/
+    devices/     设备看板
+    work-orders/ 工单管理
+    chat/        AI 助手（Tool Calling 循环）
+    alerts/      告警面板（含 buggy-component 修复）
+  shared/
+    api/         axios client + endpoints
+    types/       共享 TS 类型
+    store/       zustand 全局 store
+  test/          测试 setup
+```
+
+## 交付物索引
+
+- 交付物 1：本仓库
+- 交付物 2：`docs/bug-fixes.md`
+- 交付物 3：`src/**/*.test.{ts,tsx}`
+- 交付物 4：`docs/design.md`
+- 交付物 5：`docs/ai-usage.md`
