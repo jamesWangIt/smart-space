@@ -4,20 +4,31 @@ Take-home 实战题前端实现：React 18 + TypeScript + Vite + Ant Design + Ta
 
 ## 启动
 
+### 准备 mock server（题目附件，不在本仓库内）
+
+Mock server 来自原题附件包 `interview-dev-package/attachments/mock-server/`（题目 §3 + §8 提供，明确"不需要修改"），未一并放入本仓库以避免混入面试方提供的代码。两种获取方式：
+
+- **如果你手里已有原题包**：直接进入 `<原题包>/attachments/mock-server/` 启动
+- **如果你只 clone 了本仓库**：从面试方提供的 `interview-dev-package.zip` 解压 `attachments/mock-server/` 目录到任意位置
+
+启动命令：
+
 ```bash
-# 1. 启动 mock server（另一个终端）
-cd ../attachments/mock-server
+cd <mock-server 所在目录>
 npm install
 node server.js
 # → http://localhost:3001
+```
 
-# 2. 启动前端
+### 启动前端
+
+```bash
 npm install
 npm run dev
 # → http://localhost:5173
 ```
 
-Vite 已配置 `/api` proxy 转发到 `http://localhost:3001`，无需 CORS。
+Vite 已配置 `/api` proxy 转发到 `http://localhost:3001`，无需 CORS。如果 mock server 在其他端口，改 `vite.config.ts` 里的 `proxy.target`。
 
 ## 脚本
 
